@@ -11,7 +11,6 @@ class Rock{
    rockHeight= tempHeight;
   }
   
-  
   void display(){
     noStroke();
    

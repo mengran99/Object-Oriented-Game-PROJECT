@@ -15,7 +15,6 @@ class Seaweed{
     line(x-10,y-30,x-5,y-55);
     line(x-5,y-55,x-15,y-75);
     
-    
     line(x,y,x+10,y-25);
     line(x+10,y-25,x+5,y-50);
     
