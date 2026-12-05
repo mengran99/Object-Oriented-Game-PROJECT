@@ -86,7 +86,7 @@ fishes[i].x,fishes[i].y)<25+ fishes[i].fishSize/2){
 }
 
 // check victory
-if(gameOver == false && treasureTimer > 300){
+if(gameOver == false && treasureTimer > 480){
 if (dist(submarine.position.x, submarine.position.y, treasure.x, treasure.y)<65){
   victory = true;
 }
@@ -150,6 +150,10 @@ void mousePressed() {
 }
     void restartGame() {
   submarine = new Submarine();
+   fishes[0] = new Fish(40,80,1,30);
+ fishes[1] = new Fish(330,120,1.5,55);
+ fishes[2] = new Fish(70,250,0.8,35);
+ fishes[3] = new Fish(350,280,1.2,30);
   gameOver= false;
   victory = false;
   
