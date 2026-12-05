@@ -1,16 +1,20 @@
 Submarine submarine;
 Rock[] rocks = new Rock[4];
 Fish[] fishes= new Fish[4];
+TreasureChest treasure;
 Seaweed seaweed1;
 Seaweed seaweed2;
 Seaweed seaweed3;
 boolean startGame= false;
 boolean gameOver = false;
+boolean victory = false;
+int treasureTimer = 0;
 
 void setup(){
   size(400,400);
   
   submarine = new Submarine();
+  treasure = new TreasureChest(-40,30);
  // create rocks
  
 
@@ -35,10 +39,16 @@ rocks[3] = new Rock(340, 365, 100, 160);
 
 void draw(){
   background(100,200,230);
-if (startGame == true && gameOver == false) {
+if (startGame == true && gameOver == false && victory == false) {
    
   submarine.update();
   submarine.display();
+  treasureTimer++;
+  
+  if (treasureTimer > 480){
+    treasure.update();
+    treasure.display();
+  }
 
   
   // display rocks
@@ -74,7 +84,13 @@ fishes[i].x,fishes[i].y)<25+ fishes[i].fishSize/2){
   gameOver = true;
 }
 }
- 
+
+// check victory
+if(gameOver == false && treasureTimer > 300){
+if (dist(submarine.position.x, submarine.position.y, treasure.x, treasure.y)<65){
+  victory = true;
+}
+}
 }
 
 // GAME OVER
@@ -87,7 +103,21 @@ if (gameOver == true) {
   fill(255);
   textSize(18);
   text("Click to Restart", width/2, height/2 + 40);
-}
+} 
+  
+ // VICTORY
+ if (victory == true){
+   fill(255,220,0);
+   textAlign(CENTER);
+   textSize(30);
+   text("YOU WIN", width/2, height/2);
+   
+   fill(255);
+   textSize(18);
+   text("Click to Restart", width/2,height/2+40);
+ }
+   
+
 
 // START GAME
 if (startGame == false) {
@@ -114,13 +144,17 @@ void mousePressed() {
       startGame = true;
     }
   } 
-  else if (gameOver == true) {
+  else if (gameOver == true || victory == true) {
     restartGame();
   } 
 }
     void restartGame() {
   submarine = new Submarine();
   gameOver= false;
+  victory = false;
+  
+  treasureTimer =0;
+  treasure.x = -40;
   }
   
   
